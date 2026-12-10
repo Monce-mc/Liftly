@@ -1,0 +1,42 @@
+// Liftly Workout Tracker
+
+Table Users {
+  user_id integer [pk]
+  username varchar(50) [not null, unique]
+  first_name varchar(100) [not null]
+  last_name varchar(100) [not null]
+  email varchar(100) [not null, unique]
+  password varchar(100) [not null]
+}
+
+Table Workouts {
+  workout_id integer [pk]
+  user_id integer [not null, ref: > Users.user_id]
+  workout_name varchar(100) [not null]
+  created_at date
+}
+
+Table Exercises {
+  exercise_id integer [pk]
+  exercise_name varchar(50) [not null, unique]
+  muscle_group varchar(50) [not null]
+}
+
+Table WorkoutExercises {
+  workout_id integer [not null, ref: > Workouts.workout_id]
+  exercise_id integer [not null, ref: > Exercises.exercise_id]
+  sets integer [not null]
+  reps integer [not null]
+
+  indexes {
+    (workout_id, exercise_id) [pk]
+  }
+}
+
+Table WorkoutSessions {
+  session_id integer [pk]
+  workout_id integer [not null, ref: > Workouts.workout_id]
+  completed_date date [not null]
+  duration_minutes integer [not null]
+  notes text
+}
